@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Refuerza 1.0 · Acceso</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-title" href="login.html">
+        <span class="site-title__name">Refuerza 1.0</span>
+        <span class="site-title__tagline">Refuerzo y continuidad · IES Villaverde</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="auth-card">
+      <span class="eyebrow">Acceso privado</span>
+      <h1>Entrar en Refuerza 1.0</h1>
+      <p class="lead">
+        Introduce la contraseña para consultar la guía y las plantillas.
+      </p>
+
+      <form id="login-form" class="auth-form" novalidate>
+        <label for="password">Contraseña</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" autofocus required>
+        <button type="submit">Entrar</button>
+        <p id="login-error" class="auth-error" role="alert" hidden>La contraseña no es correcta.</p>
+      </form>
+
+      <p class="auth-note">
+        La sesión se guarda solo en esta pestaña: al cerrarla se volverá a pedir la contraseña.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Refuerza 1.0 · Asamblea del IES Villaverde.</p>
+  </footer>
+
+  <script>
+    (function () {
+      var PASSWORD_HASH = "bd2ac94bd1d3542724c98762dd330b0389fbbff7fcc2505e1f3c3ff66b8df54f";
+      var form = document.getElementById("login-form");
+      var input = document.getElementById("password");
+      var error = document.getElementById("login-error");
+
+      function toHex(buffer) {
+        return Array.prototype.map.call(new Uint8Array(buffer), function (byte) {
+          return byte.toString(16).padStart(2, "0");
+        }).join("");
+      }
+
+      async function sha256(text) {
+        if (window.crypto && window.crypto.subtle) {
+          var data = new TextEncoder().encode(text);
+          var hash = await window.crypto.subtle.digest("SHA-256", data);
+          return toHex(hash);
+        }
+        return "";
+      }
+
+      function safeNext() {
+        var next = new URLSearchParams(location.search).get("next") || "index.html";
+        return /^[a-z0-9-]+\.html(?:[?#].*)?$/i.test(next) ? next : "index.html";
+      }
+
+      form.addEventListener("submit", async function (event) {
+        event.preventDefault();
+        error.hidden = true;
+        var hash = await sha256(input.value);
+        if (hash === PASSWORD_HASH) {
+          try {
+            sessionStorage.setItem("refuerza-auth", "ok");
+          } catch (err) {}
+          location.replace(safeNext());
+          return;
+        }
+        error.hidden = false;
+        input.select();
+      });
+
+      try {
+        if (sessionStorage.getItem("refuerza-auth") === "ok") {
+          location.replace(safeNext());
+        }
+      } catch (err) {}
+    })();
+  </script>
+</body>
+</html>
