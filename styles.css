@@ -578,6 +578,51 @@ h1 {
   font-size: 1rem;
 }
 
+.auth-form[hidden],
+.auth-closed[hidden] {
+  display: none;
+}
+
+.auth-closed {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  margin: 0 0 1.2rem;
+  padding: 1rem 1.1rem;
+  background: var(--amber-soft);
+  border: 1px solid #e4cfa7;
+  border-left: 4px solid var(--amber);
+  border-radius: 10px;
+}
+
+.auth-closed__icon {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  border: 1px solid #e4cfa7;
+  background: #fffaf0;
+  color: var(--amber);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.15rem;
+  font-style: italic;
+  font-weight: 700;
+}
+
+.auth-closed strong {
+  display: block;
+  margin-bottom: 0.2rem;
+  color: var(--amber);
+}
+
+.auth-closed p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+
 .auth-form {
   display: flex;
   flex-direction: column;

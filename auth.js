@@ -1,5 +1,15 @@
 (function () {
+  var ACCESS_OPEN = false;
   var KEY = "refuerza-auth";
+
+  if (!ACCESS_OPEN) {
+    try {
+      sessionStorage.removeItem(KEY);
+    } catch (err) {}
+    location.replace("login.html?closed=1");
+    return;
+  }
+
   var authed = false;
   try {
     authed = sessionStorage.getItem(KEY) === "ok";
