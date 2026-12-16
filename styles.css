@@ -579,7 +579,8 @@ h1 {
 }
 
 .auth-form[hidden],
-.auth-closed[hidden] {
+.auth-closed[hidden],
+.auth-note[hidden] {
   display: none;
 }
 

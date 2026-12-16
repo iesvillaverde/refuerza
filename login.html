@@ -40,9 +40,7 @@
         <p id="login-error" class="auth-error" role="alert" hidden>La contraseña no es correcta.</p>
       </form>
 
-      <p class="auth-note" id="access-note">
-        Si necesitas acceso urgente, contacta con la dirección del centro.
-      </p>
+      <p class="auth-note" id="access-note" hidden></p>
     </section>
   </main>
 
@@ -87,7 +85,7 @@
         closed.hidden = false;
         title.textContent = "Acceso cerrado temporalmente";
         lead.textContent = "La consulta de Refuerza 1.0 está desactivada temporalmente.";
-        note.textContent = "Si necesitas acceso urgente, contacta con la dirección del centro.";
+        note.hidden = true;
         return;
       }
 
@@ -95,6 +93,7 @@
       form.hidden = false;
       title.textContent = "Entrar en Refuerza 1.0";
       lead.textContent = "Introduce la contraseña para consultar la guía y las plantillas.";
+      note.hidden = false;
       note.textContent = "La sesión se guarda solo en esta pestaña: al cerrarla se volverá a pedir la contraseña.";
 
       form.addEventListener("submit", async function (event) {
